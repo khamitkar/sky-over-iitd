@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Daylight Mode — Cool-mist Swiss airport lounge (Image 1) */
+    --bg-canvas: #ebf1f2;
+    --bg-glow-1: rgba(74, 139, 153, 0.22);
+    --bg-glow-2: rgba(112, 168, 180, 0.16);
+    --surface: rgba(255, 255, 255, 0.84);
+    --surface-strong: rgba(255, 255, 255, 0.94);
+    --surface-bar: rgba(235, 241, 242, 0.88);
+    --border-hairline: rgba(17, 24, 39, 0.12);
+    --border-subtle: rgba(17, 24, 39, 0.08);
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #64748b;
+    --shadow-float: 0 18px 40px -16px rgba(15, 35, 45, 0.18), 0 0 0 1px rgba(17, 24, 39, 0.08);
+    --leaflet-bg: #e1e8ea;
+  }
+
+  html.dark {
+    /* Night Mode — Serene Airbus A220 glass cockpit (Image 2) */
+    --bg-canvas: #060a14;
+    --bg-glow-1: rgba(37, 99, 235, 0.22);
+    --bg-glow-2: rgba(14, 165, 233, 0.08);
+    --surface: rgba(10, 15, 29, 0.82);
+    --surface-strong: rgba(10, 15, 29, 0.92);
+    --surface-bar: rgba(6, 10, 20, 0.9);
+    --border-hairline: rgba(148, 163, 184, 0.16);
+    --border-subtle: rgba(148, 163, 184, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #7e90a8;
+    --shadow-float: 0 22px 48px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(148, 163, 184, 0.16);
+    --leaflet-bg: #070c18;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -12%, var(--bg-glow-1), transparent 65%),
+      radial-gradient(ellipse 45% 40% at 96% 18%, var(--bg-glow-2), transparent 60%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Floating cockpit HUD glass surface */
+.hud-glass {
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hud-glass-strong {
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Leaflet clean minimal chrome */
+.leaflet-container {
+  background: var(--leaflet-bg) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-control-attribution {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-size: 9px !important;
+  opacity: 0.65;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-muted) !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+  backdrop-filter: blur(12px);
+}
+
+html.dark .leaflet-tooltip {
+  background: rgba(8, 13, 26, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 5px 9px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+html.light .leaflet-tooltip {
+  background: rgba(255, 255, 255, 0.96);
+  color: #111827;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  border-radius: 10px;
+  padding: 5px 9px;
+  box-shadow: 0 10px 24px rgba(15, 35, 45, 0.14);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes arc-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-arc-flow {
+  stroke-dasharray: 4 10;
+  animation: arc-flow 1.9s linear infinite;
+}
