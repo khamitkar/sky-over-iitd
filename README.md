@@ -2,7 +2,7 @@
 
 A simple live airspace tracker for the **IIT Delhi** campus — see every plane overhead in real time, where flights come from and go to, and when the sky is busiest.
 
-**Live app:** [sky-over-iitd.vercel.app](https://sky-over-iitd.vercel.app)
+**Live app:** [iitd-sky-rohank.vercel.app](https://iitd-sky-rohank.vercel.app)
 
 ![Live Sky view over IIT Delhi](docs/live-sky.png)
 
