@@ -71,7 +71,7 @@ export default function App() {
   useEffect(() => {
     if (tab === 'live') return;
     void fetchAnalytics(horizon);
-    const t = setInterval(() => void fetchAnalytics(horizon), 30000);
+    const t = setInterval(() => void fetchAnalytics(horizon), 60000);
     return () => clearInterval(t);
   }, [tab, horizon, fetchAnalytics]);
 

@@ -6,7 +6,11 @@ import {
   normalizeCityName,
   validateRouteForIntent,
 } from '../server/flightMath.js';
-import { aggregateRecordedFlyovers } from '../server/store.js';
+import {
+  aggregateRecordedFlyovers,
+  dayKeyFor,
+  recentDayKeys,
+} from '../server/store.js';
 
 test('classifies real observed Delhi aircraft intents accurately', () => {
   // CES563: descending at 336m onto Runway 28
@@ -157,4 +161,22 @@ test('honestly reports typical_pattern when <40 real records, and recorded when 
   assert.equal(resReal.summary.medianArrAltM, 500);
   assert.equal(resReal.summary.medianDepAltM, 1100);
   assert.equal(resReal.topOrigins[0].city, 'Mumbai');
+});
+
+test('generates UTC day keys cleanly and preserves allTimeCount in analytics', () => {
+  const fixedMs = Date.UTC(2026, 11, 25, 12, 0, 0);
+  assert.equal(dayKeyFor(fixedMs), 'iitd:d:2026-12-25');
+
+  const keys1 = recentDayKeys(1, fixedMs);
+  assert.deepEqual(keys1, ['iitd:d:2026-12-25', 'iitd:d:2026-12-24']);
+  assert.equal(recentDayKeys(7, fixedMs).length, 8);
+  assert.equal(recentDayKeys(30, fixedMs).length, 31);
+
+  const few = [
+    { hex: 'a1', cs: 'IGO1', intent: 'landing_delhi', ts: fixedMs - 1000, h: 17, distKm: 1.2, altM: 480, spd: 270, iata: 'BOM', city: 'Mumbai', flag: '🇮🇳', lat: 19.09, lon: 72.87, domestic: true },
+  ];
+  const res = aggregateRecordedFlyovers(few, '24h', fixedMs, 123);
+  assert.equal(res.dataOrigin, 'typical_pattern');
+  assert.equal(res.recordedWindowCount, 1);
+  assert.equal(res.recordedAllTimeCount, 123);
 });

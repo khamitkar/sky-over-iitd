@@ -31,5 +31,5 @@ Open `http://localhost:5173`. Run tests with `npm test`.
 ## Stack & data
 
 - **Frontend:** React, TypeScript, Tailwind CSS, Leaflet, D3-Geo
-- **Backend:** Vercel Serverless Functions + Vercel Blob (persists real overhead flyovers)
+- **Backend:** Vercel Serverless Functions + Upstash Redis (persists real overhead flyovers)
 - **Live data ($0):** `opendata.adsb.fi` (aircraft positions) and `api.adsbdb.com` (callsign routes)
